@@ -34,10 +34,10 @@ export default function FooterSection() {
             </div>
 
             <h2 className="mb-6 font-serif text-5xl font-medium tracking-wide text-[#3a3022] md:text-6xl">
-              S <span className="text-3xl text-[#c9a227]">&</span> S
+              T <span className="text-3xl text-[#c9a227]">&</span> D
             </h2>
             <p className="mx-auto max-w-xl text-sm font-light leading-relaxed text-[#8c7a6b]">
-              We look forward to sharing our joy and celebrating our holy union surrounded by the people we love most.
+              We look forward to sharing our joy and celebrating our union surrounded by the people we love most.
             </p>
 
           </motion.div>
@@ -68,13 +68,6 @@ export default function FooterSection() {
             >
               invitemint
             </a>
-          </p>
-          <p className="mt-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-[#8c7a6b]">
-            <span className="h-px w-6 bg-[#c9a227]/50" />
-            <span>
-              Template: <span className="font-serif text-xs normal-case italic tracking-[0.12em] text-[#a67c00]">Ivory Gates</span>
-            </span>
-            <span className="h-px w-6 bg-[#c9a227]/50" />
           </p>
         </div>
 

@@ -9,15 +9,21 @@ interface SubmitPayload {
   message?: string;
 }
 
-export async function submitToGoogleSheets(payload: SubmitPayload): Promise<void> {
-  const scriptUrl = 'https://script.google.com/macros/s/AKfycbxl0GwJg_G52mSUOmjLeWattjR5eREc4sGrNXpMMAMkIDYJefVdfBvJsr9JxqpzPzSN/exec';
+/**
+ * Apps Script web-app URL (see code.gs for setup). Set in .env:
+ *   NEXT_PUBLIC_GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec
+ */
+const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ?? '';
 
-  await fetch(scriptUrl, {
+export async function submitToGoogleSheets(payload: SubmitPayload): Promise<void> {
+  if (!SCRIPT_URL) throw new Error('NEXT_PUBLIC_GOOGLE_SCRIPT_URL is not set');
+
+  // no-cors: Apps Script doesn't send CORS headers, so the response is opaque.
+  // text/plain keeps it a "simple" request (no preflight).
+  await fetch(SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
-    headers: {
-      'Content-Type': 'text/plain;charset=utf-8',
-    },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({
       ...payload,
       submittedAt: new Date().toISOString(),

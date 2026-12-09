@@ -140,8 +140,6 @@ export function DoorOpener({ onOpenStart, onOpenComplete }: DoorOpenerProps) {
                   transition={{ delay: 1, duration: 1 }}
                   className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center"
                 >
-                  {/* Soft shaded band so the lettering glows against the ivory carving */}
-                  <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#1f1306]/95 via-[#3a2406]/65 to-transparent sm:h-[58%]" />
 
                   <motion.div
                     initial={{ opacity: 0, y: 18 }}
@@ -149,30 +147,24 @@ export function DoorOpener({ onOpenStart, onOpenComplete }: DoorOpenerProps) {
                     transition={{ delay: 1.2, duration: 1.1, ease: 'easeOut' }}
                     className="absolute inset-x-0 bottom-[24%] flex flex-col items-center px-4 text-center sm:bottom-[18%]"
                   >
-                    {/* soft dark halo directly behind the lettering */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-[-12%] h-[95%] w-[min(140%,46rem)] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(31,19,6,0.8)_0%,rgba(31,19,6,0.5)_45%,transparent_72%)] blur-xl"
-                    />
-
                     <p
-                      className="relative text-[11px] font-bold uppercase tracking-[0.55em] text-[#fff1cc] [text-shadow:0_1px_6px_rgba(0,0,0,0.7)] sm:text-sm"
+                      className="relative text-xs font-bold uppercase tracking-[0.5em] text-[#5a3a0e] [text-shadow:0_0_2px_#fffaf0,0_0_4px_#fffaf0,0_0_8px_#fffaf0,0_0_16px_rgba(255,250,240,0.9)] sm:text-sm"
                       style={{ fontFamily: 'var(--font-cormorant)' }}
                     >
                       The Wedding of
                     </p>
 
                     <h2
-                      className="relative -mt-2 -mb-2 whitespace-nowrap bg-[linear-gradient(180deg,#fffaf0_0%,#fbe9bd_45%,#e6c063_100%)] bg-clip-text px-4 pt-4 pb-3 text-[3.1rem] leading-[1.45] text-transparent [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.75))_drop-shadow(0_0_14px_rgba(0,0,0,0.45))] sm:text-7xl"
+                      className="relative -mt-2 -mb-2 whitespace-nowrap bg-[linear-gradient(180deg,#8c5a1a_0%,#6e4210_50%,#4a2a08_100%)] bg-clip-text px-4 pt-4 pb-3 text-[3.1rem] leading-[1.45] text-transparent [filter:drop-shadow(0_0_2px_#fffaf0)_drop-shadow(0_0_4px_#fffaf0)_drop-shadow(0_0_12px_rgba(255,250,240,0.95))] sm:text-7xl"
                       style={{ fontFamily: 'var(--font-script)' }}
                     >
-                      Shashini <span className="px-1">&amp;</span> Senura
+                      Thilini <span className="px-1">&amp;</span> Danusha
                     </h2>
 
-                    <div className="relative mt-1 flex items-center gap-3 text-[#f3e2b3]">
-                      <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#e8cf8a] sm:w-20" />
+                    <div className="relative mt-1 flex items-center gap-3 text-[#6e4210] [filter:drop-shadow(0_0_4px_#fffaf0)]">
+                      <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#6e4210] sm:w-20" />
                       <span className="text-xs">❦</span>
-                      <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#e8cf8a] sm:w-20" />
+                      <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#6e4210] sm:w-20" />
                     </div>
 
                     <div className="relative mt-7 sm:mt-8">

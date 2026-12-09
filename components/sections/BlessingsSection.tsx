@@ -166,7 +166,7 @@ export default function BlessingsSection({ event = 'wedding' }: { event?: string
           </h2>
 
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-[#8c7a6b]">
-            Share your prayers and heartfelt blessings for our new life together in Christ.
+            Share your heartfelt wishes and blessings for our new life together.
           </p>
         </motion.div>
 

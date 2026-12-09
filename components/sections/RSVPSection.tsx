@@ -6,6 +6,7 @@ import { useInView } from 'react-intersection-observer';
 import { Send, Heart, Mail, User, Users, Coffee, Sparkles } from 'lucide-react';
 import { submitToGoogleSheets } from '@/lib/googleSheets';
 import SectionBackdrop from './SectionBackdrop';
+import { useGuestName } from '@/lib/useGuestName';
 
 export default function RSVPSection({ event = 'wedding' }: { event?: string }) {
   const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
@@ -14,15 +15,11 @@ export default function RSVPSection({ event = 'wedding' }: { event?: string }) {
     guests: '1',
   });
 
+  // Pre-fill the guest's name from their personalised link
+  const guest = useGuestName();
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const name = params.get('n');
-      if (name) {
-        setFormData(prev => ({ ...prev, name }));
-      }
-    }
-  }, []);
+    if (guest) setFormData(prev => (prev.name ? prev : { ...prev, name: guest }));
+  }, [guest]);
   const [submitted, setSubmitted] = useState(false);
   const [isHoveringSubmit, setIsHoveringSubmit] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

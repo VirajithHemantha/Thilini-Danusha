@@ -19,7 +19,7 @@ export default function CountdownSection() {
     triggerOnce: true,
   });
 
-  const targetDate = useMemo(() => new Date('2027-05-20T16:00:00').getTime(), []);
+  const targetDate = useMemo(() => new Date('2027-01-18T11:00:00+05:30').getTime(), []);
 
   const getTimeLeft = (): TimeLeft => {
     const now = new Date().getTime();
@@ -163,7 +163,7 @@ export default function CountdownSection() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#8c7a6b] sm:text-lg">
-            Every second brings us closer to our blessed wedding day. We can't wait to celebrate this grace-filled occasion with you.
+            Every second brings us closer to our wedding day. We can't wait to celebrate this special occasion with you.
           </p>
         </motion.div>
 

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { DoorOpener } from '@/components/door-opener';
 import HeroSection from '@/components/sections/HeroSection';
+import CoupleSection from '@/components/sections/CoupleSection';
 import CeremonyDetails from '@/components/sections/CeremonyDetails';
 import CountdownSection from '@/components/sections/CountdownSection';
 import VenueLocation from '@/components/sections/VenueLocation';
@@ -35,6 +36,7 @@ export default function Home() {
       {isOpened && (
         <>
           <HeroSection />
+          <CoupleSection />
           <CeremonyDetails />
           <CountdownSection />
           <VenueLocation />

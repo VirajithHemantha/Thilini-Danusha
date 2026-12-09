@@ -1,29 +1,13 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Cross, Heart, Sparkles } from 'lucide-react';
-
-function GuestInvitation() {
-  const searchParams = useSearchParams();
-  const prefix = searchParams.get('p');
-  const name = searchParams.get('n');
-
-  if (prefix && name) {
-    return (
-      <span className="block my-5 font-serif font-bold text-[#c9a227] text-2xl sm:text-3xl tracking-[0.15em] drop-shadow-sm">
-        {prefix} {name}
-      </span>
-    );
-  }
-  
-  return null;
-}
+import { Heart, Sparkles } from 'lucide-react';
+import { useGuestName } from '@/lib/useGuestName';
 
 export default function HeroSection() {
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
+  const guest = useGuestName();
 
   return (
     <section
@@ -71,22 +55,20 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="mb-8 flex flex-col items-center gap-2"
+          className="flex items-center gap-3 text-[#c9a227]"
         >
-          <Cross className="h-5 w-5 text-[#c9a227]" />
-          <p className="mt-4 text-xs font-light tracking-[0.15em] text-[#8c6a16] sm:text-sm max-w-lg leading-relaxed">
-            "THEREFORE WHAT GOD HAS JOINED TOGETHER, LET NO ONE SEPARATE"
-          </p>
-          <p className="mt-1 text-[10px] tracking-[0.2em] text-[#c9a227]">-MATTHEW 19:6-</p>
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#c9a227] sm:w-16" />
+          <Heart className="h-4 w-4 fill-current" />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#c9a227] sm:w-16" />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.1, delay: 0.1 }}
-          className="mt-6 font-serif text-5xl font-light leading-tight tracking-[0.08em] text-[#3a3022] sm:text-6xl md:text-7xl lg:text-8xl"
+          className="mt-10 font-serif text-5xl font-light leading-tight tracking-[0.08em] text-[#3a3022] sm:text-6xl md:text-7xl lg:text-8xl"
         >
-          SHASHINI <span className="text-[#c9a227]">&amp;</span> SENURA
+          THILINI <span className="text-[#c9a227]">&amp;</span> DANUSHA
         </motion.h1>
 
         <motion.div
@@ -96,12 +78,18 @@ export default function HeroSection() {
           className="mt-10 max-w-2xl"
         >
           <div className="text-xs uppercase leading-loose tracking-[0.2em] text-[#8c6a16] sm:text-sm">
-            TOGETHER WITH THEIR FAMILIES<br/><br/>
-            REQUEST THE HONOUR OF THE PRESENCE OF{' '}
-            <Suspense fallback={<div className="my-3"></div>}>
-              <GuestInvitation />
-            </Suspense>{' '}
-            AT THE CELEBRATION OF THEIR MARRIAGE
+            TOGETHER WITH OUR FAMILIES<br/><br/>
+            {guest ? (
+              <>
+                WE CORDIALLY INVITE
+                <span className="my-5 block font-serif text-2xl font-bold normal-case tracking-[0.12em] text-[#c9a227] drop-shadow-sm sm:text-3xl">
+                  {guest}
+                </span>
+                TO CELEBRATE OUR SPECIAL DAY WITH US
+              </>
+            ) : (
+              <>REQUEST THE HONOUR OF YOUR PRESENCE AT THE CELEBRATION OF OUR MARRIAGE</>
+            )}
           </div>
         </motion.div>
 
@@ -113,13 +101,13 @@ export default function HeroSection() {
         >
           <div className="flex items-center justify-center gap-4 sm:gap-6 text-[#3a3022]">
             <div className="text-right">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#c9a227]">MAY</p>
-              <p className="mt-1 text-sm tracking-[0.1em] font-medium">THURSDAY 20</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#c9a227]">JANUARY</p>
+              <p className="mt-1 text-sm tracking-[0.1em] font-medium">MONDAY 18</p>
             </div>
             <div className="h-12 w-px bg-[#c9a227]/30"></div>
             <div className="text-left">
               <p className="text-xs uppercase tracking-[0.2em] text-[#c9a227]">2027</p>
-              <p className="mt-1 text-sm tracking-[0.1em] font-medium">AT 4:00 PM</p>
+              <p className="mt-1 text-sm tracking-[0.1em] font-medium">AT 11:00 AM</p>
             </div>
           </div>
         </motion.div>

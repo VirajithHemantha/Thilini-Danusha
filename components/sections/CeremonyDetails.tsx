@@ -13,28 +13,18 @@ export default function CeremonyDetails({ hideReception = false }: { hideRecepti
 
   const detailGroups = [
     {
-      key: 'church',
-      title: 'Holy Matrimony',
-      timeLabel: 'Ceremony Time',
-      timeValue: '4:00 PM',
-      timeSub: 'Holy Wedding Ceremony',
-      venueLabel: 'Church Venue',
-      venueValue: "St. Anthony's Church",
-      venueSub: 'Dalupotha',
-    },
-    {
-      key: 'function',
-      title: 'Celebration',
-      timeLabel: 'Poruwa & Reception',
-      timeValue: '6:30 PM Onwards',
-      timeSub: 'Poruwa Ceremony & Reception to follow',
-      venueLabel: 'Reception Venue',
-      venueValue: 'Centrium Hall, Avenra Gardens Hotel',
-      venueSub: 'Negombo',
+      key: 'wedding',
+      title: 'Monday, 18 January 2027',
+      timeLabel: 'Celebration',
+      timeValue: '11:00 AM – 4:30 PM',
+      timeSub: 'Poruwa Ceremony at 11:00 AM',
+      venueLabel: 'Venue',
+      venueValue: 'Seagate Hotel',
+      venueSub: 'Kalutara',
     },
   ];
 
-  const activeGroups = hideReception ? detailGroups.filter(g => g.key !== 'function') : detailGroups;
+  const activeGroups = detailGroups;
 
   return (
     <section
@@ -69,7 +59,7 @@ export default function CeremonyDetails({ hideReception = false }: { hideRecepti
             <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#C9A227]/40 bg-white/70 px-5 py-2 backdrop-blur-md shadow-sm">
               <Sparkles className="h-4 w-4 text-[#C9A227]" />
               <span className="text-xs uppercase tracking-[0.3em] text-[#C9A227] font-bold">
-                The Sacred Celebration
+                The Celebration
               </span>
             </div>
 
@@ -78,12 +68,12 @@ export default function CeremonyDetails({ hideReception = false }: { hideRecepti
             </h2>
 
             <p className="mx-auto mb-12 text-lg leading-relaxed text-[#8c7a6b] max-w-2xl">
-              We warmly invite you to join us as we exchange our vows and celebrate this beautiful new beginning with our dearest friends and family.
+              We warmly invite you to join us for our Poruwa ceremony and celebrate this beautiful new beginning with our dearest friends and family.
             </p>
           </motion.div>
 
           {/* Details Cards */}
-          <div className={`w-full grid grid-cols-1 ${hideReception ? 'max-w-md mx-auto' : 'md:grid-cols-2'} gap-5 text-left`}>
+          <div className={`w-full grid grid-cols-1 max-w-md mx-auto gap-5 text-left`}>
             {activeGroups.map((group, index) => {
               return (
                 <motion.div

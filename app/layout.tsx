@@ -29,9 +29,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'SHASHINI & SENURA Wedding | Ivory Gates',
+  title: 'THILINI & DANUSHA Wedding | Ivory Gates',
   applicationName: 'Ivory Gates',
-  description: 'Join us as we celebrate the blessed Christian union of SHASHINI and SENURA on May 20, 2027.',
+  description: 'Join us as we celebrate the wedding of THILINI and DANUSHA on January 18, 2027 at Seagate Hotel, Kalutara.',
   generator: 'v0.app',
 }
 
