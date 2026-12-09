@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Heart, PenLine, Send, Stars, UserRound, Sparkles, Quote } from 'lucide-react';
 import { submitToGoogleSheets } from '@/lib/googleSheets';
 import SectionBackdrop from './SectionBackdrop';
+import { useGuestName } from '@/lib/useGuestName';
 
 
 export default function BlessingsSection({ event = 'wedding' }: { event?: string }) {
@@ -14,6 +15,11 @@ export default function BlessingsSection({ event = 'wedding' }: { event?: string
 
   const [newBlessing, setNewBlessing] = useState('');
   const [visitorName, setVisitorName] = useState('');
+  // Pre-fill the guest's name (with prefix) from their personalised link
+  const guest = useGuestName();
+  useEffect(() => {
+    if (guest) setVisitorName((prev) => prev || guest);
+  }, [guest]);
   const [submitted, setSubmitted] = useState(false);
   const [isHoveringSend, setIsHoveringSend] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,7 +54,7 @@ export default function BlessingsSection({ event = 'wedding' }: { event?: string
 
 
         setNewBlessing('');
-        setVisitorName('');
+        setVisitorName(guest);
         setSubmitted(true);
 
         setTimeout(() => setSubmitted(false), 3000);
