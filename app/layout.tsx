@@ -28,11 +28,28 @@ const inter = Inter({
   variable: '--font-sans'
 })
 
+const SITE_URL = 'https://thilini-danusha-wedding.vercel.app'
+const TITLE = 'Thilini & Danusha | Wedding Invitation'
+const DESCRIPTION = 'Join us as we celebrate our wedding on Monday, 18 January 2027 at Seagate Hotel, Kalutara.'
+
 export const metadata: Metadata = {
-  title: 'THILINI & DANUSHA Wedding | Ivory Gates',
-  applicationName: 'Ivory Gates',
-  description: 'Join us as we celebrate the wedding of THILINI and DANUSHA on January 18, 2027 at Seagate Hotel, Kalutara.',
-  generator: 'v0.app',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    siteName: 'Thilini & Danusha',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'The wedding of Thilini & Danusha — 18.01.2027, Seagate Hotel, Kalutara' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og-image.jpg'],
+  },
 }
 
 export const viewport: Viewport = {
