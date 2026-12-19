@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ExternalLink, MapPin, Navigation, Sparkles } from 'lucide-react';
 
-const LIVE_LOCATION_URL = "https://maps.app.goo.gl/sCx6pYFXNWuGD9jRA";
+const LIVE_LOCATION_URL = "https://maps.google.com/?cid=6407990953764082435";
 
 export default function VenueLocation({ hideReception = false }: { hideReception?: boolean }) {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
@@ -93,9 +93,10 @@ export default function VenueLocation({ hideReception = false }: { hideReception
               </div>
 
               <div>
-                <h3 className="mb-2 font-serif text-3xl font-medium text-[#3a3022]">Seagate Hotel</h3>
+                <h3 className="mb-2 font-serif text-3xl font-medium text-[#3a3022]">Hotel Aknara Water Front</h3>
+                <p className="mb-3 font-serif text-xl text-[#3a3022]">Lily Luxury Banquet Hall</p>
                 <p className="mb-6 flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-[#a67c00]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c9a227]" /> Kalutara
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#c9a227]" /> Panadura
                 </p>
                 <p className="text-lg leading-relaxed text-[#8c7a6b]">
                   The Poruwa ceremony begins at 11:00 AM, with celebrations continuing until 4:30 PM. Please arrive a little early to find your seats.

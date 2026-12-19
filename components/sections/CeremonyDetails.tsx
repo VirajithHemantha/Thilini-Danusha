@@ -19,8 +19,8 @@ export default function CeremonyDetails({ hideReception = false }: { hideRecepti
       timeValue: '11:00 AM – 4:30 PM',
       timeSub: 'Poruwa Ceremony at 11:00 AM',
       venueLabel: 'Venue',
-      venueValue: 'Seagate Hotel',
-      venueSub: 'Kalutara',
+      venueValue: 'Hotel Aknara Water Front',
+      venueSub: 'Lily Luxury Banquet Hall, Panadura',
     },
   ];
 

@@ -30,7 +30,7 @@ const inter = Inter({
 
 const SITE_URL = 'https://thilini-danusha-wedding.vercel.app'
 const TITLE = 'Thilini & Danusha | Wedding Invitation'
-const DESCRIPTION = 'Join us as we celebrate our wedding on Monday, 18 January 2027 at Seagate Hotel, Kalutara.'
+const DESCRIPTION = 'Join us as we celebrate our wedding on Monday, 18 January 2027 at Hotel Aknara Water Front, Panadura.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     siteName: 'Thilini & Danusha',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'The wedding of Thilini & Danusha — 18.01.2027, Seagate Hotel, Kalutara' }],
+    images: [{ url: '/og-image.jpg?v=2', width: 1200, height: 630, alt: 'The wedding of Thilini & Danusha — 18.01.2027, Hotel Aknara Water Front, Panadura' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-image.jpg'],
+    images: ['/og-image.jpg?v=2'],
   },
 }
 
